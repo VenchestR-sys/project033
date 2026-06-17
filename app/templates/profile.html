@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table width="100%" border="0">
+    <tr>
+        <td>
+            <h1>👤 Мой профиль</h1>
+        </td>
+        <td align="right">
+            <a href="/add"><button>➕ Добавить пост</button></a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<!-- Информация о пользователе -->
+<table width="100%" cellpadding="15" bgcolor="#e8f4f8" border="1">
+    <tr bgcolor="#d1e7f0">
+        <td colspan="2"><h3>📋 Информация об аккаунте</h3></td>
+    </tr>
+    <tr>
+        <td width="30%"><strong>Имя:</strong></td>
+        <td>{{user[1]}}</td>
+    </tr>
+    <tr>
+        <td><strong>Email:</strong></td>
+        <td>{{user[3]}}</td>
+    </tr>
+    <tr>
+        <td><strong>Аккаунт создан:</strong></td>
+        <td>{{user[4]}}</td>
+    </tr>
+    <tr>
+        <td colspan="2" align="center">
+            <a href="/updateuser"><button>✏️ Редактировать профиль</button></a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<!-- Мои посты -->
+<hr>
+<h2>📝 Мои публикации</h2>
+
+<table width="100%" border="0">
+    <tr>
+        <td>
+            <a href="/profile">🌍 Все посты</a> &nbsp;|&nbsp;
+            <a href="/zakpost">🔒 Только закрытые</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+{% if new %}
+    {% for i in new %}
+        <table width="100%" cellpadding="12" bgcolor="#fff" border="1" bordercolor="#ccc">
+            <tr bgcolor="#f8f9fa">
+                <td>
+                    <font size="4"><strong>{{i[1]}}</strong></font>
+                    {% if i[4] == 1 %}
+                        <font color="green"> 🌍 Публичный</font>
+                    {% else %}
+                        <font color="orange"> 🔒 Приватный</font>
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <td>{{i[2]}}</td>
+            </tr>
+            <tr bgcolor="#f1f3f5">
+                <td>
+                    <table width="100%" border="0">
+                        <tr>
+                            <td>📅 Опубликовано: {{i[5]}}</td>
+                            <td align="right">
+                                <a href="/editpost/{{i[0]}}/{{i[3]}}"><button>✏️ Редактировать</button></a>
+                                <a href="/delete/{{i[0]}}/{{i[3]}}" onclick="return confirm('Удалить пост?')"><button>🗑️ Удалить</button></a>
+                            </td>
+                        </tr>
+                        {% if i[6] %}
+                        <tr>
+                            <td colspan="2" align="right">✏️ Изменено: {{i[6]}}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <br>
+    {% endfor %}
+{% else %}
+    <table width="100%" cellpadding="30" bgcolor="#f8d7da" border="1">
+        <tr>
+            <td align="center">
+                <h3>📭 У вас пока нет постов</h3>
+                <a href="/add"><button>➕ Создать первый пост</button></a>
+            </td>
+        </tr>
+    </table>
+{% endif %}
+
+{% endblock %}

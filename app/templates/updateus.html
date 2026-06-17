@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table width="60%" align="center" cellpadding="20" border="1">
+    <tr bgcolor="#d1ecf1">
+        <td align="center"><h2>✏️ Редактирование профиля</h2></td>
+    </tr>
+    <tr>
+        <td>
+            <form method="POST">
+                <table width="100%" cellpadding="10">
+                    <tr>
+                        <td width="35%"><strong>Текущее имя:</strong></td>
+                        <td>{{lists[1]}}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Новое имя:</strong></td>
+                        <td><input type="text" name="name" placeholder="Изменить имя" size="35" value="{{lists[1]}}"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Текущий пароль:</strong></td>
+                        <td>{{lists[2]}}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Новый пароль:</strong></td>
+                        <td><input type="password" name="password" placeholder="Оставьте пустым, если не меняете" size="35"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Текущая почта:</strong></td>
+                        <td>{{lists[3]}}</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Новая почта:</strong></td>
+                        <td><input type="email" name="email" placeholder="Изменить email" size="35" value="{{lists[4]}}"></td>
+                    </tr>
+                    <tr bgcolor="#e9ecef">
+                        <td colspan="2" align="center">
+                            <button type="submit">💾 Сохранить изменения</button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </td>
+    </tr>
+    <tr>
+        <td align="center">
+            <a href="/profile">◀ Вернуться в профиль</a>
+        </td>
+    </tr>
+</table>
+
+{% endblock %}

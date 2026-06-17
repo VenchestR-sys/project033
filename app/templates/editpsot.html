@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table width="100%" border="0">
+    <tr>
+        <td>
+            <h1>✏️ Редактирование поста</h1>
+        </td>
+        <td align="right">
+            <a href="/profile"><button>◀ Назад в профиль</button></a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<form method="POST">
+    <table width="70%" align="center" cellpadding="15" bgcolor="#fef9e6" border="1">
+        <tr bgcolor="#ffe8b6">
+            <td colspan="2"><h3>📝 Редактировать публикацию</h3></td>
+        </tr>
+        <tr>
+            <td width="30%"><strong>Текущий заголовок:</strong></td>
+            <td>{{new[1]}}</td>
+        </tr>
+        <tr>
+            <td><strong>Новый заголовок:</strong></td>
+            <td><input type="text" name="title" placeholder="Изменить заголовок" size="50" value="{{new[1]}}"></td>
+        </tr>
+        <tr>
+            <td><strong>Текущее описание:</strong></td>
+            <td>{{new[2]}}</td>
+        </tr>
+        <tr>
+            <td><strong>Новое описание:</strong></td>
+            <td><textarea name="content" placeholder="Изменить текст" rows="5" cols="48">{{new[2]}}</textarea></td>
+        </tr>
+        <tr>
+            <td><strong>Конфиденциальность:</strong></td>
+            <td>
+                <input type="radio" name="public" value="1" {% if new[4] == 1 %}checked{% endif %}> 🌍 Публичный
+                &nbsp;&nbsp;
+                <input type="radio" name="public" value="0" {% if new[4] == 0 %}checked{% endif %}> 🔒 Приватный
+            </td>
+        </tr>
+        <tr bgcolor="#ffe8b6">
+            <td colspan="2" align="center">
+                <button type="submit">💾 Сохранить изменения</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table width="100%" border="0">
+    <tr>
+        <td>
+            <h1>🔒 Приватные публикации</h1>
+        </td>
+        <td align="right">
+            <a href="/profile"><button>◀ Назад в профиль</button></a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+{% if news %}
+    <h3>Мои посты (только для вас):</h3>
+    <br>
+    {% for i in news %}
+        <table width="100%" cellpadding="12" bgcolor="#fff8e7" border="1" bordercolor="#f0c040">
+            <tr bgcolor="#ffe4b5">
+                <td>
+                    <font size="4"><strong>🔒 {{i[1]}}</strong></font>
+                </td>
+            </tr>
+            <tr>
+                <td>{{i[2]}}</td>
+            </tr>
+            <tr bgcolor="#f5e6cc">
+                <td>
+                    <table width="100%" border="0">
+                        <tr>
+                            <td>📅 Опубликовано: {{i[5]}}</td>
+                            <td align="right">
+                                <a href="/editpost/{{i[0]}}/{{i[3]}}"><button>✏️ Редактировать</button></a>
+                                <a href="/delete/{{i[0]}}/{{i[3]}}" onclick="return confirm('Удалить пост?')"><button>🗑️ Удалить</button></a>
+                            </td>
+                        </tr>
+                        {% if i[6] %}
+                        <tr>
+                            <td colspan="2" align="right">✏️ Изменено: {{i[6]}}</td>
+                        </tr>
+                        {% endif %}
+                    </table>
+                </td>
+            </tr>
+        </table>
+        <br>
+    {% endfor %}
+{% else %}
+    <table width="100%" cellpadding="30" bgcolor="#fff3cd" border="1">
+        <tr>
+            <td align="center">
+                <h3>🔒 У вас нет приватных постов</h3>
+                <p>Создайте пост с ограниченным доступом!</p>
+                <a href="/add"><button>➕ Добавить пост</button></a>
+            </td>
+        </tr>
+    </table>
+{% endif %}
+
+{% endblock %}

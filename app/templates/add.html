@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<table width="100%" border="0">
+    <tr>
+        <td>
+            <h1>➕ Добавление новости</h1>
+        </td>
+        <td align="right">
+            <a href="/profile"><button>◀ Назад в профиль</button></a>
+        </td>
+    </tr>
+</table>
+
+<hr>
+
+<form method="POST">
+    <table width="60%" align="center" cellpadding="15" bgcolor="#f9f9f9" border="1">
+        <tr bgcolor="#e0e0e0">
+            <td colspan="2"><h3>📝 Создать публикацию</h3></td>
+        </tr>
+        <tr>
+            <td width="30%"><strong>Заголовок:</strong></td>
+            <td><input type="text" name="title" placeholder="Введите заголовок" size="50" required></td>
+        </tr>
+        <tr>
+            <td><strong>Описание:</strong></td>
+            <td><textarea name="content" placeholder="Введите текст новости..." rows="5" cols="48"></textarea></td>
+        </tr>
+        <tr>
+            <td><strong>Доступ:</strong></td>
+            <td>
+                <input type="radio" name="public" value="1" checked> 🌍 Публичный
+                &nbsp;&nbsp;
+                <input type="radio" name="public" value="0"> 🔒 Приватный
+            </td>
+        </tr>
+        <tr bgcolor="#e0e0e0">
+            <td colspan="2" align="center">
+                <button type="submit">✅ Опубликовать</button>
+            </td>
+        </tr>
+    </table>
+</form>
+
+{% endblock %}

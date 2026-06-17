@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<table width="50%" align="center" cellpadding="20" border="1">
+    <tr bgcolor="#d4edda">
+        <td align="center"><h2>🔐 Вход в систему</h2></td>
+    </tr>
+    <tr>
+        <td>
+            <form method="POST">
+                <table width="100%" cellpadding="10">
+                    <tr>
+                        <td><strong>👤  Почта:</strong></td>
+                        <td><input type="text" name="email" placeholder="Введите email" size="30" required></td>
+                    </tr>
+                    <tr>
+                        <td><strong>🔑 Пароль:</strong></td>
+                        <td><input type="password" name="password" placeholder="Введите пароль" size="30" required></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" align="center">
+                            <button type="submit">Войти</button>
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </td>
+    </tr>
+    <tr bgcolor="#f1f3f5">
+        <td align="center">
+            <a href="/register">📝 Регистрация</a> &nbsp;|&nbsp;
+            <a href="/pass">❓ Забыли пароль?</a>
+        </td>
+    </tr>
+</table>
+
+{% endblock %}
